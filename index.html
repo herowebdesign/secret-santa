@@ -1,330 +1,130 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<title>Menu de Noël</title>
-<meta name="claude:search" content="Dossier de cuisine pour deux repas de Noël : le 24 au soir pour 6 et le 25 à midi pour 10. Contient les menus, une mise en place minutée à cocher dont les heures se recalculent selon l'heure de l'apéritif et le poids de la volaille, une liste de courses totalisée et une liste de matériel à cocher, et les fiches recettes. Fond bordeaux airelle avec une couronne apéritive illustrée. Aussi : menu de fête, fiches recettes, liste de courses.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gloock&display=swap">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>🎅 Secret Santa</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a11);--ink:light-dark(#2a0d17,#f8e9ec);--soft:light-dark(#fbe6ea,#34131f);--line:light-dark(#e6c3cb,#5a2636);--red:light-dark(#a3123a,#ff8ca6);--mute:light-dark(#6d4450,#d3aab5);--wine:#6b0f2a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.6vw,46px);margin-bottom:10px}
-p{margin:0 0 12px;max-width:68ch}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}
-.in{max-width:1160px;margin:auto}
-.soft{background:var(--soft)}
-header{background:var(--wine);color:#fff;overflow:hidden}
-header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center}
-h1{font-size:clamp(34px,5.4vw,52px);margin-bottom:8px}
-header h2{font:700 15px/1.4 Figtree,system-ui,sans-serif;color:#ffc2cf;margin:18px 0 2px}
-header ul{list-style:none;margin:0;padding:0;font-size:17px}
-header li a{display:block;padding:3px 0;text-decoration:none}
-header li a:hover{text-decoration:underline}
-#wreath{width:125%;display:block}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
-nav a{flex:none;padding:13px 12px;font-weight:600;text-decoration:none}
-nav a:first-child{padding-left:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
-.two h3{font-size:23px;margin-bottom:6px}
-.r ul{list-style:none;margin:0;padding:0}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 24px}
-button,input[type=time]{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:1px solid var(--red);border-radius:6px;background:var(--bg);color:var(--ink)}
-button{cursor:pointer}button[aria-pressed=true]{background:var(--wine);color:#fff}
-#reste{font-weight:700}
-.coches{columns:2;column-gap:48px}
-.coches section{break-inside:avoid;margin-bottom:26px}
-.coches h3{font-size:23px;margin-bottom:4px}
-.coches label{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
-.coches input{width:22px;height:22px;margin:1px 0 0;accent-color:#a3123a}
-.coches small{display:block;color:var(--mute);font-size:14px}
-.coches input:checked+span{text-decoration:line-through;opacity:.55}
-.hide label:has(:checked){display:none!important}
-.r{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px 48px;padding:36px 0;border-top:2px solid var(--red)}
-.r header{all:unset;display:block;grid-column:1/-1}
-.r h3{font-size:clamp(25px,3.4vw,34px)}
-.r header p{color:var(--mute);margin:6px 0 0;max-width:none}
-.r li{padding:6px 0}
-.r ul li{border-bottom:1px solid var(--line)}
-.r ol{margin:0;padding-left:1.4em}
-.r ol li{padding:0 0 10px 6px}
-.r ol li::marker{color:var(--red);font-weight:700}
-.r h4{margin:0 0 4px;font-size:16px}
-.note{background:var(--bg);padding:12px 16px;border-radius:6px;margin:8px 0 0;max-width:none}
-table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:7px 0 7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th,td{white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal}th{font-size:14px;color:var(--mute)}td:last-child{font-weight:700}
-select,input[type=number]{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--red);border-radius:6px;background:var(--bg);color:var(--ink)}input[type=number]{width:92px}
-.soirs{display:grid;grid-template-columns:1fr 1fr;gap:48px 56px;margin-top:36px;align-items:start}.soirs h3{font-size:28px}.soirs .bar{margin:12px 0}.soirs .bar p{flex-basis:100%;margin:0}.large{grid-column:1/-1}
-.pas label{display:grid;grid-template-columns:24px 78px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;break-inside:avoid}.pas input{width:22px;height:22px;margin:2px 0 0;accent-color:#a3123a}.pas time{white-space:nowrap;font:400 21px/1.25 Gloock,Georgia,serif;color:var(--red)}.pas small{display:block;font-size:15px;color:var(--mute)}.pas i{font-style:normal;font-weight:400;color:var(--mute);white-space:nowrap}.pas b{font-weight:700}.pas input:checked~*{opacity:.5}.pas .now{background:var(--soft);box-shadow:0 0 0 8px var(--soft)}.pas .now b::before{content:"En cours : ";color:var(--red)}
-.large .pas{columns:2;column-gap:56px}
-.src{font-size:14px;color:var(--mute)}
-@media(max-width:640px){header .in,.two,.soirs,.r{grid-template-columns:minmax(0,1fr)}.coches{columns:1}#pic{order:-1;position:relative;height:58vw}#wreath{position:absolute;bottom:0;left:6%;width:112%}.large .pas{columns:1}}
-@media print{:root{color-scheme:light}nav,.bar,#pic{display:none}header{background:none;color:#000}header h2{color:#000}.band{padding:12px 0}#courses,#materiel,.r{break-before:page}.r{border:0}body{font-size:12pt}}
-</style>
-</head>
+:root{--rouge:#c8102e;--rouge-f:#8b0a1f;--vert:#0f5132;--vert-f:#07311f;--or:#f4c430;--creme:#fff8e7;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--creme);min-height:100vh;
+ background:radial-gradient(ellipse at top,#145c3a 0%,var(--vert-f) 55%,#031a10 100%) fixed;overflow-x:hidden}
+.titre{font-family:'Mountains of Christmas',cursive;color:var(--or);text-shadow:0 3px 0 var(--rouge-f),0 0 25px rgba(244,196,48,.4)}
+#neige{position:fixed;inset:0;pointer-events:none;z-index:0}
+.guirlande{position:fixed;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
+.guirlande::before{content:"";position:absolute;top:6px;left:-5%;right:-5%;height:22px;border-bottom:2px solid #2b2b2b;border-radius:0 0 50% 50%/0 0 100% 100%}
+.guirlande span{width:12px;height:18px;border-radius:50%;margin-top:14px;animation:clign 1.6s infinite alternate;position:relative}
+.guirlande span:nth-child(4n+1){background:#ff3b3b;color:#ff3b3b}
+.guirlande span:nth-child(4n+2){background:var(--or);color:var(--or);animation-delay:.4s}
+.guirlande span:nth-child(4n+3){background:#3bff8f;color:#3bff8f;animation-delay:.8s}
+.guirlande span:nth-child(4n){background:#4fc3ff;color:#4fc3ff;animation-delay:1.2s}
+@keyframes clign{from{opacity:.35;box-shadow:none}to{opacity:1;box-shadow:0 0 12px 3px currentColor}}
+
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:70px 20px 40px;text-align:center}
+h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1}
+.sous{margin:.6rem 0 2rem;font-size:1.05rem;opacity:.9}
+.carte{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:2px solid rgba(244,196,48,.45);
+ border-radius:22px;padding:28px 22px 32px;backdrop-filter:blur(4px);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.bonjour{font-size:1.5rem;font-weight:800}
+.bonjour b{color:var(--or)}
+.consigne{margin:.5rem 0 1.2rem;opacity:.85}
+/* Cadeau */
+.cadeau{position:relative;width:170px;height:170px;margin:30px auto 10px;cursor:pointer;animation:balance 2.2s ease-in-out infinite}
+.cadeau:hover{animation-duration:.9s}
+@keyframes balance{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.boite{position:absolute;bottom:0;left:10px;width:150px;height:110px;background:var(--rouge);border-radius:6px;
+ box-shadow:inset 0 -12px 0 var(--rouge-f)}
+.boite::before{content:"";position:absolute;left:62px;width:26px;height:100%;background:var(--or)}
+.couvercle{position:absolute;bottom:105px;left:0;width:170px;height:34px;background:#e0193a;border-radius:6px;
+ transition:transform .7s cubic-bezier(.5,-0.4,.4,1.4),opacity .7s;transform-origin:left bottom}
+.couvercle::before{content:"";position:absolute;left:72px;width:26px;height:100%;background:var(--or)}
+.noeud{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:80px;height:40px}
+.noeud::before,.noeud::after{content:"";position:absolute;bottom:0;width:38px;height:30px;border:7px solid var(--or);border-radius:50% 50% 10% 50%}
+.noeud::before{left:0;transform:rotate(-20deg)}.noeud::after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.ouvert .couvercle{transform:translate(-40px,-70px) rotate(-35deg);opacity:0}
+.ouvert{animation:none}
+.clic{font-weight:700;color:var(--or);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.reveal{display:none;margin-top:10px}
+.reveal.on{display:block;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.reveal p{font-size:1.15rem}
+.nom{font-family:'Mountains of Christmas',cursive;font-size:clamp(2.8rem,11vw,4.2rem);color:#fff;margin:.3rem 0 .6rem;
+ text-shadow:0 0 18px rgba(244,196,48,.9),0 4px 0 var(--rouge-f)}
+.chut{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:rgba(200,16,46,.35);border:1px solid rgba(255,255,255,.25);font-size:.95rem}
+.erreur h2{font-size:1.4rem;margin-bottom:.6rem;color:var(--or)}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:5;pointer-events:none;animation:tombe linear forwards}
+@keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
+footer{margin-top:28px;font-size:.85rem;opacity:.6}
+
+.choix label{display:block;font-weight:800;font-size:1.25rem;margin-bottom:12px}
+select{width:100%;padding:14px 16px;font:inherit;font-size:1.1rem;font-weight:700;border-radius:14px;border:2px solid var(--or);
+ background:rgba(0,0,0,.35);color:var(--creme);appearance:none;cursor:pointer;
+ background-image:linear-gradient(45deg,transparent 50%,var(--or) 50%),linear-gradient(135deg,var(--or) 50%,transparent 50%);
+ background-position:calc(100% - 22px) 55%,calc(100% - 16px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+select option{background:#07311f;color:#fff}
+.btn{margin-top:18px;border:none;border-radius:999px;padding:13px 26px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;
+ background:var(--rouge);color:#fff;box-shadow:0 5px 0 var(--rouge-f);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rouge-f)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:transparent;border:2px solid rgba(255,255,255,.4);box-shadow:none;font-size:.95rem;padding:9px 18px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cache{display:none}
+</style></head>
 <body>
-<header class="band"><div class="in">
-  <div>
-    <h1>Menu de Noël</h1>
-    <p>Le 24 au soir pour 4 adultes et 2 enfants, le 25 à midi pour 8 adultes et 2 enfants</p>
-    <h2>Apéritif des deux repas</h2>
-    <ul>
-      <li><a href="#couronnes">Couronne de pain de mie, saumon fumé et airelles</a></li>
-      <li><a href="#sables">Sablé au parmesan, chèvre et betterave</a></li>
-      <li><a href="#toasts">Pain d’épices, foie gras et gel de poire</a></li>
-      <li><a href="#gougeres">Gougère au craquelin de comté</a></li>
-      <li><a href="#veloute">Velouté de panais, chips de lard</a></li>
-    </ul>
-    <h2>En plus à l’apéritif du 25</h2>
-    <ul><li><a href="#feuilletes">Feuilleté d’escargot au beurre persillé</a></li></ul>
-    <h2>Plat du 24 au soir</h2>
-    <ul>
-      <li><a href="#ballotines">Ballotine de volaille, champignons et marrons</a></li>
-      <li><a href="#morilles">Sauce aux morilles</a></li>
-      <li><a href="#celeri">Mousseline de céleri au beurre noisette</a></li>
-      <li><a href="#carottes">Carottes fanes glacées, airelles</a></li>
-    </ul>
-    <h2>Plat du 25 à midi</h2>
-    <ul>
-      <li><a href="#volaille">Chapon ou dinde, farce veau, pomme et pistache</a></li>
-      <li><a href="#gratin">Gratin de macaroni, sauce Mornay au comté</a></li>
-      <li><a href="#galettes">Galettes de pomme de terre</a></li>
-      <li><a href="#haricots">Haricots verts au beurre</a></li>
-    </ul>
-  </div>
-  <div id="pic"><svg id="wreath" viewBox="0 0 600 600" role="img" aria-label="Couronne de pain de mie garnie de crème, saumon, concombre, airelles et aneth"></svg></div>
-</div></header>
-
-<nav aria-label="Sections"><a href="#avant">À savoir</a><a href="#planning">Planning</a><a href="#courses">Courses</a><a href="#materiel">Matériel</a><a href="#recettes">Recettes</a></nav>
-
+<canvas id="neige"></canvas>
+<div class="guirlande"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <main>
-<section class="band soft" id="avant"><div class="in">
-  <h2>À lire avant de faire les courses</h2>
-  <div class="two">
-    <div><h3>Choisir la volaille chez Métro</h3>
-      <p>Pour dix, visez un chapon de 3,5 à 4,5 kg ou une dinde de 4 à 5 kg, prêt à cuire. Mesurez votre four et votre plat avant de partir.</p>
-      <p>Mon choix : le chapon, plus moelleux. La dinde sèche plus vite et demande d’être davantage arrosée.</p></div>
-    <div><h3>Fraîche plutôt que surgelée</h3>
-      <p>Au réfrigérateur, comptez environ 24 h de décongélation pour 2 kg. Une volaille surgelée achetée le 23 au matin ne sera prête le 25 que si elle pèse 4 kg au plus, et de justesse.</p>
-      <p>Vérifiez aussi que la date limite des viandes hachées couvre le 25.</p></div>
-    <div><h3>Morilles séchées : alerte en cours</h3>
-      <p>Des morilles séchées ChampiBon ont été rappelées en novembre 2026 : pot de 60 g vendu chez B&amp;M, sachet de 400 g vendu chez Promocash. Elles ne se mangent pas, même cuites. Vérifiez votre paquet sur rappel.conso.gouv.fr.</p>
-      <p>Pour toutes les autres : jetez l’eau de trempage, faites bouillir 15 minutes, jetez aussi cette eau. La fiche de la sauce suit cette méthode. La cuisson réduit fortement le risque sans l’annuler : gardez de petites portions.</p>
-      <p class="src">Sources : <a href="https://agriculture.gouv.fr/retrait-rappel-de-morilles-sechees-en-raison-dune-probable-contamination-par-une-toxine">ministère de l’Agriculture</a>, <a href="https://www.vidal.fr/actualites/38730-morilles-complements-pour-sportifs-javel-des-regles-de-bon-usage-rappelees-par-l-anses.html">Vidal, d’après l’Anses</a>, <a href="https://stephanelarue.com/morilles-sechees-apres-le-deces-de-montpellier-lanses-demande-15-minutes-de-cuisson/">détail des produits rappelés</a></p></div>
-    <div><h3>Pour les deux enfants</h3>
-      <p>Le menu prévoit pour eux des toasts au chèvre à la place du foie gras et, le 24, une crème de volaille sans morilles ni vin. Le 25, les chutes de pâte feuilletée deviennent des torsades pour ceux qui n’aiment pas l’escargot.</p>
-      <p>Avant 5 ans, ou pour une femme enceinte, évitez aussi le saumon fumé et le foie gras mi-cuit. Achetez un chèvre frais au lait pasteurisé.</p>
-      <p>Allergènes du menu : gluten, lait, œuf, poisson, mollusques, sésame, fruits à coque, céleri, sulfites.</p></div>
+  <h1 class="titre">Secret Santa</h1>
+  <p class="sous">🎄 Le tirage au sort a parlé… 🎄</p>
+  <div class="carte">
+    <div id="etape1" class="choix">
+      <label for="qui">🎅 Qui es-tu ?</label>
+      <select id="qui"><option value="">— Choisis ton prénom —</option></select>
+      <button class="btn" id="go" disabled>Découvrir à qui j'offre un cadeau</button>
+    </div>
+    <div id="etape2" class="cache">
+      <div class="bonjour">Tu es bien <b id="nom2"></b> ?</div>
+      <p class="consigne">Pas de triche : ne regarde que le tien 😉</p>
+      <div class="btns"><button class="btn" id="oui">Oui, c'est moi !</button><button class="btn sec" id="non">Non, retour</button></div>
+    </div>
+    <div id="etape3" class="cache">
+      <div class="bonjour">Ho ho ho, <b id="nom3"></b> !</div>
+      <p class="consigne">Ton destinataire t'attend dans ce paquet…</p>
+      <div class="cadeau" id="cadeau" role="button" tabindex="0" aria-label="Ouvrir le cadeau"><div class="boite"></div><div class="couvercle"><div class="noeud"></div></div></div>
+      <p class="clic" id="clic">👆 Clique sur le cadeau pour l'ouvrir</p>
+      <div class="reveal" id="reveal"><p>Tu offres ton cadeau à…</p><div class="nom" id="dest"></div>
+        <p>🎁 Sois créatif·ve et garde le secret jusqu'au jour J !</p><span class="chut">🤫 Chut… personne d'autre ne le sait</span>
+        <div><button class="btn sec" id="cacher" style="margin-top:20px">🙈 Masquer et revenir au début</button></div></div>
+    </div>
   </div>
-</div></section>
-
-<section class="band" id="planning"><div class="in">
-  <h2>Mise en place, heure par heure</h2>
-  <p>Changez une heure de départ et tout le bloc se décale. L’étape en cours est signalée le jour même. Cochez au fur et à mesure.</p>
-  <div class="two" style="margin-top:28px">
-    <div><h3>Quatre attentes à lancer tôt</h3><p>Le skyr s’égoutte une nuit. Le gel prend 1 h 30. Les feuilletés passent au moins 1 h au congélateur. Les morilles demandent 30 min de trempage, puis 15 min d’ébullition.</p></div>
-    <div><h3>Si vous prenez du retard</h3><p>Le 23, reportez les feuilletés au 24 au matin. Le 24, supprimez la seconde fournée de gougères : il y a assez de bouchées pour le 25. Ne raccourcissez jamais l’ébullition des morilles ni les cuissons à 74 °C.</p></div>
-  </div>
-  <div class="soirs">
-    <div><h3>Mercredi 23, après les courses</h3><div class="bar"><label for="d23"><b>Début</b></label><input type="time" id="d23" value="14:00"><p id="f23"></p></div><p>À sortir : skyr, beurre, farine, parmesan, comté, panais, poires, airelles, champignons, escargots, pâte feuilletée.</p><div class="pas" id="p23"></div></div>
-    <div><h3>Jeudi 24 au matin</h3><div class="bar"><label for="m24"><b>Début</b></label><input type="time" id="m24" value="08:30"><p id="fm24"></p></div><p>À sortir : filets de poulet, duxelles, marrons, pain de mie, pain d’épices, macaronis, lait, comté, pommes de terre Agria ou Bintje.</p><div class="pas" id="pm24"></div></div>
-    <div><h3>Jeudi 24 après-midi</h3><div class="bar"><label for="a24"><b>Début</b></label><input type="time" id="a24" value="13:30"><p id="fa24" role="status"></p></div><p>À sortir : morilles, craquelins, œufs, poitrine fumée, céleri, carottes, betteraves, viandes de la farce.</p><div class="pas" id="pa24"></div></div>
-    <div><h3>Jeudi 24 au soir</h3><div class="bar"><label for="h24"><b>Heure de l’apéritif</b></label><input type="time" id="h24" value="19:00"><p id="fs24"></p></div><p>À sortir : sablés, couronnes, toasts, poches de crème et de gel, 12 gougères, 6 verrines, sonde.</p><div class="pas" id="ps24"></div></div>
-    <div class="large"><h3>Vendredi 25 à midi</h3><div class="bar"><label for="h25"><b>Heure de l’apéritif</b></label><input type="time" id="h25" value="12:00"><label for="espece"><b>Volaille</b></label><select id="espece"><option value="chapon">Chapon</option><option value="dinde">Dinde</option></select><label for="poids"><b>Poids en kg</b></label><input type="number" id="poids" min="2.5" max="7" step="0.1" value="4" inputmode="decimal"><p id="duree" role="status"></p></div><p>Entre la sortie de la volaille et le plat, tout s’enchaîne : prévoyez une deuxième personne pour les galettes et les haricots.</p><div class="pas" id="p25"></div></div>
-  </div>
-</div></section>
-
-<section class="band soft" id="courses"><div class="in">
-  <h2>Liste de courses</h2>
-  <p>Total des deux repas, avec le détail 24 et 25 sous chaque article. C’est le besoin réel : chez Métro, les conditionnements peuvent être plus grands. Les coches restent enregistrées sur cet appareil. Dessert et boissons ne sont pas inclus.</p>
-  <div class="bar"><span id="reste" role="status"></span><button id="masquer" aria-pressed="false">Masquer les articles cochés</button><button id="copier">Copier la liste</button><button id="vider">Tout décocher</button></div>
-  <div id="liste" class="coches"></div>
-</div></section>
-
-<section class="band" id="materiel"><div class="in">
-  <h2>Matériel</h2>
-  <p>Cochez ce que vous avez. Ce qui reste est à acheter, à emprunter ou à remplacer par la solution indiquée. Les coches restent enregistrées sur cet appareil.</p>
-  <div class="bar"><span id="restem" role="status"></span><button id="copierm">Copier ce qui manque</button></div>
-  <div id="listem" class="coches"></div>
-</div></section>
-
-<section class="band soft" id="recettes"><div class="in">
-  <h2>Fiches recettes</h2>
-  <p>Apéritif par personne, le 24 comme le 25 : deux couronnes, deux sablés, deux toasts, deux gougères et une verrine de velouté. Le 25, deux feuilletés s’y ajoutent. Four en chaleur statique.</p>
-  <div id="fiches"></div>
-</div></section>
+  <footer>Garde le secret jusqu'à l'échange des cadeaux 🤫</footer>
 </main>
-
 <script>
-{
-const $=i=>document.getElementById(i);
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const D=[["Annemarieke","b8OpdGFN"],["Basile","cmVpdmlsTw=="],["Benoît","ZWxpY3VM"],["Cathy Brandt","ZWtlaXJhbWVubkE="],["Cathy Pablo","ZW5hbW9S"],["Frédéric","dGRuYXJCIHlodGFD"],["Hervé","b2xiYVAgeWh0YUM="],["Kim","ZWxpc2FC"],["Laurence","aW3DqVI="],["Lucile","ZWNuZXJ1YUw="],["Matéo","dMOub25lQg=="],["Olivier","Y2lyw6lkw6lyRg=="],["Rémi","w6l2cmVI"],["Romane","eWRsZVk="],["Yeldy","bWlL"]];
+const dec=s=>[...new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))].reverse().join('');
+const $=id=>document.getElementById(id);
+const sel=$('qui');for(const [n] of D){const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);}
+sel.onchange=()=>{$('go').disabled=!sel.value;};
+function etape(n){[1,2,3].forEach(i=>$('etape'+i).classList.toggle('cache',i!==n));}
+$('go').onclick=()=>{$('nom2').textContent=sel.value;etape(2);};
+$('non').onclick=()=>etape(1);
+$('oui').onclick=()=>{$('nom3').textContent=sel.value;$('cadeau').classList.remove('ouvert');$('clic').style.display='';
+ $('reveal').classList.remove('on');$('dest').textContent='';etape(3);};
+function confettis(){const col=['#c8102e','#f4c430','#3bff8f','#fff','#4fc3ff'];
+ for(let i=0;i<90;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';
+ d.style.background=col[i%col.length];d.style.animationDuration=(2+Math.random()*2.5)+'s';d.style.animationDelay=Math.random()*.6+'s';
+ d.style.borderRadius=Math.random()<.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),5500);}}
+const cad=$('cadeau');
+const ouvrir=()=>{if(cad.classList.contains('ouvert'))return;cad.classList.add('ouvert');$('clic').style.display='none';
+ const e=D.find(x=>x[0]===sel.value);$('dest').textContent=dec(e[1]);
+ setTimeout(()=>{$('reveal').classList.add('on');confettis();},550);};
+cad.addEventListener('click',ouvrir);cad.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')ouvrir();});
+$('cacher').onclick=()=>{$('dest').textContent='';sel.value='';$('go').disabled=true;etape(1);};
+(function(){const cv=document.getElementById('neige'),x=cv.getContext('2d');let W,H,f=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}rs();addEventListener('resize',rs);
+for(let i=0;i<120;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.8+.3,d:Math.random()*6});
+(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';x.beginPath();
+for(const p of f){p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W;}x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,6.283);}
+x.fill();requestAnimationFrame(t);})();})();
 
-// [durée en minutes, titre, détail] : les étapes s'enchaînent
-const e23=[[15,"Ranger les courses","Volaille et viandes au plus froid. Sortez le beurre des craquelins et des escargots."],
-[5,"Égoutter le skyr","5 pots dans une passoire garnie d’un linge, au frais jusqu’à demain."],
-[15,"Pâte à sablés","Deux boudins de 4 cm, 1 h au frais."],
-[10,"Airelles au sucre","250 g avec 50 g de sucre, 4 à 5 min. Réservez au frais."],
-[20,"Lancer le velouté","Éplucher 800 g de panais, suer, mouiller. Il cuit ensuite seul 20 min."],
-[20,"Gel de poire","Cuire 10 min, mixer, ajouter l’agar-agar, 2 min d’ébullition. Prise 1 h 30 au frais."],
-[15,"Mixer le velouté","Tamiser, refroidir dans un bain d’eau glacée, puis au frais en deux boîtes : 6 et 10 parts."],
-[20,"Cuire les sablés","Four à 170 °C. Trancher à 6 mm, 12 à 14 min sur deux plaques."],
-[10,"Torréfier les noisettes","8 min à 160 °C, puis concasser."],
-[15,"Deux craquelins","Étaler à 2 mm, congeler à plat."],
-[20,"Duxelles","150 g de champignons et 1 échalote, à sec. Refroidir puis au frais."],
-[45,"Feuilletés d’escargot","Beurre persillé, 20 carrés de 7 cm, pliage, torsades. Congélateur à plat."],
-[10,"Finir le gel","Mixer, mettre en poche, au frais."],
-[15,"Ranger et étiqueter","Mettez les feuilletés en boîte dès qu’ils sont durs."]];
-const m24=[[15,"Farce des ballotines","Tout doit être froid : filet mixé, blanc d’œuf, crème, duxelles, marrons."],
-[35,"Monter les 5 ballotines","Ouvrir, aplatir, 70 g de farce, rouler serré, nouer. Au frais aussitôt."],
-[10,"Nettoyer le poste","Planche, couteau, plan de travail et mains, après la volaille crue."],
-[45,"Toaster pains et couronnes","32 couronnes à 170 °C, 10 min par fournée entre deux plaques. Puis 32 pains d’épices, 6 à 8 min à 160 °C."],
-[35,"Gratin de macaroni","Mettez l’eau à chauffer pendant la dernière fournée. Monter sans gratiner, refroidir, au frais."],
-[15,"Crèmes en poches","Une au skyr, une au chèvre."],
-[55,"Galettes","Râper, presser, cuire quatre poêlées de 5. Refroidir sur grille, puis au frais."],
-[10,"Ranger","Pause déjeuner ensuite."]];
-const a24=[[5,"Tremper les morilles","30 min dans l’eau tiède."],
-[25,"Gougères, fournée 1","Pâte, pochage, craquelin gelé. Four à 180 °C pour 28 min, sans ouvrir."],
-[10,"Blanchir les morilles","Jeter l’eau de trempage, rincer, puis 15 min à pleine ébullition. Minuteur."],
-[20,"Gougères, fournée 2","Préparer la pâte. Jeter l’eau des morilles dès que le minuteur sonne."],
-[35,"Échanger les gougères, puis sauce","Fournée 2 au four. Sauce des enfants d’abord, puis sauce aux morilles."],
-[5,"Chips de lard","16 tranches entre deux plaques, 10 à 12 min à 180 °C. Au sec une fois froides."],
-[20,"Céleri sur le feu","Éplucher, couper, cuire 25 à 30 min dans le lait."],
-[20,"Carottes, première cuisson","12 min à couvert. Arrêter avant le glaçage."],
-[15,"Finir la mousseline","Beurre noisette, mixer, tamiser. Refroidir puis au frais."],
-[10,"Pomme et échalotes du 25","Fondre au beurre, refroidir sur une assiette."],
-[15,"Betterave en dés","3 mm, assaisonner. Séparer la part du 25."],
-[15,"Farce du 25","Mélanger, garder dans une boîte au plus froid. Ne pas farcir."],
-[20,"Table et plateaux","Sortir assiettes, verrines, saucière. Puis pause."]];
-// [décalage par rapport à l'apéritif, titre, détail]
-const s24=[[-65,"Couper concombre et saumon","Saler le concombre 10 min, puis bien le sécher."],[-50,"Garnir 12 couronnes","Crème, saumon, concombre, airelles, aneth. Au frais."],[-30,"Garnir 12 sablés","Chèvre, betterave, noisettes. Au frais."],[-20,"Dresser 12 pains d’épices","8 au foie gras, 4 au chèvre, puis gel. Velouté sur feu doux. Four à 160 °C."],[-8,"Gougères au four","12 pièces, 5 min. Portez le velouté à ébullition."],[-2,"Verser le velouté","6 verrines, une chips de lard sur chacune."],[0,"Apéritif","",1],[20,"Chauffer l’eau des ballotines","Grande cocotte, 85 °C, sans bouillir."],[40,"Pocher les ballotines","30 à 35 min, directement du réfrigérateur."],[60,"Réchauffer la mousseline","Feu très doux avec un peu de lait. Assiettes au chaud."],[75,"Sonder les ballotines","74 °C au centre de la farce. Sinon, 5 min de plus. Repos 5 min, puis retirer le film."],[80,"Dorer, glacer, réchauffer","Ballotines 5 min au beurre. Carottes 5 min à découvert. Sauce à ébullition, puis feu doux."],[88,"Trancher et dresser","Mousseline, ballotine, trois carottes, sauce, airelles."],[95,"Plat","",1],[150,"Préparer demain","Réfrigérer les restes. Vérifier que le plat à rôtir et la sonde sont prêts."]];
-const s25=d=>{const o=45-d,l=[[o-45,"Farcir la volaille","Sortir volaille et farce. Farcir sans tasser, brider, beurrer, saler. Nettoyer le poste ensuite."],[o-15,"Préchauffer le four","160 °C, chaleur statique, grille au tiers bas."],[o,"Enfourner la volaille","Avec oignon, carotte, herbes et 20 cl de bouillon. Le surplus de farce cuit 40 min dans un petit plat."],
-[-125,"Haricots verts","Équeuter, 8 à 10 min à la vapeur, eau glacée, sécher."],[-90,"Couper concombre et saumon","Saler le concombre 10 min, puis sécher."],[-75,"Garnir 20 couronnes","Au frais."],[-48,"Garnir 20 sablés","Au frais."],[-32,"Feuilletés, fournée 1","Dorer au jaune, air fryer à 180 °C, 10 à 12 min. Sortir le gratin du réfrigérateur."],[-28,"Dresser 20 pains d’épices","16 au foie gras, 4 au chèvre, puis gel."],[-19,"Feuilletés, fournée 2","10 à 12 min. Velouté sur le feu, jusqu’à ébullition."],[-8,"Gougères au four","5 min, sur une autre grille que la volaille."],[-3,"Verser le velouté","10 verrines, une chips de lard sur chacune."],[0,"Apéritif","",1],[15,"Première sonde","Centre de la farce et cuisse, sans toucher l’os. Elle indique si vous êtes en avance ou en retard."],[45,"Sortir la volaille, enfourner le gratin","Seulement à 74 °C aux deux endroits. Couvrir la volaille. Four à 200 °C, gratin 35 min avec le reste de comté."],[58,"Galettes, fournée 1","Air fryer à 190 °C, 6 à 8 min. Garder au chaud dans le four."],[62,"Jus","Dégraisser, déglacer avec 20 cl de bouillon, réduire 5 min, filtrer."],[67,"Galettes, fournée 2","6 à 8 min."],[70,"Haricots au beurre","4 à 5 min dans la sauteuse."],[73,"Découper la volaille","Farce servie à part."],[80,"Plat","",1]];
- for(let t=40,n=1;t<=d-20;t+=40,n++)l.push([o+t,"Arroser la volaille",n===1?"Pour une dinde, couvrez les filets d’aluminium dès maintenant.":"Couvrir d’aluminium si la peau est bien dorée.",0,'a'+n]);
- return l};
-const champs={d23:'14:00',m24:'08:30',a24:'13:30',h24:'19:00',h25:'12:00',espece:'chapon',poids:'4'};
-let pasfait=store.get('noel-pas')||{};
-const min=h=>{const [a,m]=h.split(':').map(Number);return a*60+m},hh=x=>{x=(x+2880)%1440;return `${Math.floor(x/60)} h ${String(x%60).padStart(2,'0')}`},val=k=>$(k).value||champs[k];
-const pas=(u,l,j)=>{l=l.map((x,i)=>[...x,'','','',''].slice(0,7).concat(i)).sort((a,b)=>a[0]-b[0]);
- $(u).innerHTML=l.map(([t,n,d,k,c,q,,i])=>{const id=`${u}-${c||i}`;return `<label for="${id}" data-j="${j}" data-t="${t}"><input type="checkbox" id="${id}" ${pasfait[id]?'checked':''}><time>${hh(t)}</time><span><b>${n}</b>${q?` <i>${q} min</i>`:''}${d?`<small>${d}</small>`:''}</span></label>`}).join('')};
-const suite=(l,h)=>{let t=min(h);return l.map(([d,n,x])=>{const y=[t,n,x,0,'',d];t+=d;return y})};
-const fin=(l,h)=>min(h)+l.reduce((a,x)=>a+x[0],0);
-const cale=(l,h)=>l.map(([d,...x])=>[min(h)+d,...x]);
-const direct=()=>{const n=new Date(),j=n.getFullYear()===2026&&n.getMonth()===11?n.getDate():0,t=n.getHours()*60+n.getMinutes();
- document.querySelectorAll('.pas .now').forEach(x=>x.classList.remove('now'));
- const c=[...document.querySelectorAll('.pas label')].filter(x=>+x.dataset.j===j&&+x.dataset.t<=t&&t-x.dataset.t<60&&!x.querySelector('input').checked).sort((a,b)=>a.dataset.t-b.dataset.t).pop();if(c)c.classList.add('now')};
-const heures=()=>{
- const w=Math.min(7,Math.max(2.5,parseFloat($('poids').value)||4)),d=$('espece').value==='dinde',m=Math.round((d?75+30*w:40+40*w)/5)*5;
- pas('p23',suite(e23,val('d23')),23);pas('pm24',suite(m24,val('m24')),24);pas('pa24',suite(a24,val('a24')),24);pas('ps24',cale(s24,val('h24')),24);pas('p25',cale(s25(m),val('h25')),25);
- $('f23').textContent=`Fin prévue vers ${hh(fin(e23,val('d23')))}.`;$('fm24').textContent=`Fin prévue vers ${hh(fin(m24,val('m24')))}.`;
- const f=fin(a24,val('a24')),g=min(val('h24'))-65-f;$('fa24').textContent=`Fin prévue vers ${hh(f)}. `+(g>=0?`Il reste ${g} min de marge avant le dressage.`:`Trop tard de ${-g} min pour le dressage : commencez plus tôt.`);
- $('fs24').textContent=`Plat servi vers ${hh(min(val('h24'))+95)}.`;
- $('duree').innerHTML=`Cuisson estimée pour ${String(w).replace('.',',')} kg : <b>${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}</b> à 160 °C. Four à ${hh(min(val('h25'))+45-m)}, plat vers ${hh(min(val('h25'))+80)}. La sonde décide.`;
- direct()};
-for(const k in champs){$(k).value=store.get('noel-'+k)||champs[k];$(k).addEventListener('input',()=>{heures();store.set('noel-'+k,$(k).value)})}
-$('planning').addEventListener('change',e=>{if(e.target.type==='checkbox'){pasfait[e.target.id]=e.target.checked;store.set('noel-pas',pasfait);direct()}});
-heures();setInterval(direct,30000);
-
-const courses=[
-["Boucherie",[["volaille","1 chapon de 3,5 à 4,5 kg ou 1 dinde de 4 à 5 kg","25"],["filets","5 filets de poulet fermier de 170 à 180 g","24, ballotines"],["petit-filet","1 petit filet de poulet de 100 g","24, farce des ballotines"],["veau","350 g de veau haché","25, farce"],["saucisse","250 g de chair à saucisse nature","25, farce"],["foies","120 g de foies de volaille","25, farce"],["foie-gras","420 g de foie gras de canard mi-cuit","24 : 140 g, 25 : 280 g"],["lard","16 tranches très fines de poitrine fumée","24 : 6, 25 : 10"]]],
-["Poissonnerie",[["saumon","480 g de saumon fumé, 16 tranches","24 : 180 g, 25 : 300 g"]]],
-["Fruits et légumes",[["haricots","1,2 kg de haricots verts extra-fins, frais ou surgelés","25"],["pdt-galettes","1,2 kg de pommes de terre Agria ou Bintje","25, galettes"],["celeri","1 céleri-rave de 1 kg","24"],["pdt","1 pomme de terre à purée, 150 g","24"],["carottes","2 bottes de carottes fanes, environ 18 pièces","24"],["carotte","1 carotte et 2 oignons","25, jus de la volaille et galettes"],["panais","800 g de panais","24 : 300 g, 25 : 500 g"],["champignons","150 g de champignons de Paris","24"],["echalotes","8 échalotes","24 : 4, 25 : 4"],["ail","1 tête d’ail","25, feuilletés"],["concombre","3 petits concombres","24 : 1, 25 : 2"],["pomme","1 grosse pomme à cuire, 200 g","25, farce"],["poires","2 poires Conférence, 300 g","gel des deux repas"],["citron","3 citrons jaunes non traités","couronnes et gel"],["aneth","2 bouquets d’aneth","24 : 1, 25 : 1"],["persil","1 bouquet de persil plat","25"],["thym","1 bouquet de thym et 2 feuilles de laurier","24 et 25"]]],
-["Crèmerie",[["beurre","1 kg de beurre doux","24 : 350 g, 25 : 510 g"],["creme","80 cl de crème liquide entière","24 : 46 cl, 25 : 24 cl"],["lait","2 l de lait entier","24 : 50 cl, 25 : 1,1 l"],["oeufs","12 œufs","24 : 3, 25 : 8"],["skyr","5 pots de skyr nature de 150 g","24 : 2, 25 : 3"],["frais","160 g de fromage frais à tartiner","24 : 60 g, 25 : 100 g"],["chevre","500 g de chèvre frais pasteurisé","24 : 190 g, 25 : 290 g"],["comte","450 g de comté","24 : 100 g, 25 : 350 g"],["feuilletee","2 pâtes feuilletées pur beurre rectangulaires de 230 g","25"],["parmesan","120 g de parmesan","24 : 50 g, 25 : 65 g"]]],
-["Épicerie et surgelés",[["morilles","20 g de morilles séchées, produit non rappelé","24"],["marrons","100 g de marrons cuits","24"],["macaroni","500 g de macaronis","25"],["escargots","20 escargots en conserve, 1 boîte de 2 douzaines","25, feuilletés"],["pistaches","50 g de pistaches décortiquées non salées","25, farce"],["airelles","250 g d’airelles surgelées","24 : 150 g, 25 : 100 g (ou canneberges)"],["betterave","3 petites betteraves cuites sous vide","24 : 1, 25 : 2"],["noisettes","80 g de noisettes","24 : 30 g, 25 : 50 g"],["fond","1,5 l de fond ou bouillon de volaille","24 : 65 cl, 25 : 80 cl"],["agar","1 sachet d’agar-agar de 2 g","gel des deux repas"],["vin","10 cl de vin jaune ou de blanc sec","24"]]],
-["Boulangerie",[["mie","34 grandes tranches de pain de mie","24 : 12, 25 : 20 et 2 pour la farce"],["epices","16 tranches de pain d’épices peu sucré","24 : 6, 25 : 10"],["pain","2 pains de campagne","1 par repas, celui du 25 à congeler ou à prendre frais"]]],
-["À vérifier dans les placards",[["farine","440 g de farine","24 : 175 g, 25 : 265 g"],["sucre","50 g de sucre","airelles"],["miel","Miel","gel, carottes"],["huile-nois","Huile de noisette","velouté, sablés"],["huile-neutre","15 cl d’huile neutre","25, galettes"],["fecule","30 g de fécule","25, galettes"],["sesame","Graines de sésame ou de pavot","25, feuilletés"],["vinaigre","Vinaigre de xérès","sablés"],["muscade","Muscade, poivre, sel fin, fleur de sel","assaisonnement"],["film","Film alimentaire résistant à la cuisson","ballotines, à vérifier sur la boîte"],["papier","Papier cuisson, aluminium et poches à douille","24 et 25"],["ficelle","Ficelle de cuisine","25"]]]];
-const materiel=[
-["À vérifier en premier",[["sonde","1 thermomètre à sonde","Ballotines et volaille. Pas de remplacement : à acheter le 23"],["rotir","1 grand plat à rôtir, environ 40 × 30 cm","Volaille de 4 à 5 kg. Sinon, la lèchefrite du four"],["gratin","1 grand plat à gratin, environ 35 × 25 cm","Macaronis pour 10. Sinon, deux plats moyens"],["mixeur","1 mixeur plongeant ou un blender","Velouté, gel de poire, mousseline"],["robot","1 petit hachoir ou robot","Farce des ballotines, foies. Sinon, hachage au couteau"],["balance","1 balance précise au gramme","Sel, gougères, sablés"],["airfryer","1 air fryer","Feuilletés et galettes. Sinon, le four"],["vapeur","1 cuit-vapeur ou panier vapeur","Haricots verts. Sinon, cuisson à l’eau salée"]]],
-["Cuisson",[["marmite","1 grande cocotte large de 5 l ou plus","Pochage des 5 ballotines, cuisson des macaronis"],["casseroles","3 casseroles : 1 petite et 2 de 2 à 3 l","Sauce, velouté, mousseline, béchamel"],["sauteuse","1 grande sauteuse avec couvercle","Carottes glacées, haricots au beurre"],["poele","1 grande poêle antiadhésive","Galettes, dorure des ballotines"],["plaques","2 plaques de four","Couronnes et chips de lard pressées entre deux plaques"],["grille","1 ou 2 grilles","Refroidir gougères et galettes. Sinon, la grille du four"]]],
-["Découpe et pâtisserie",[["emp7","1 emporte-pièce de 7 cm","Couronnes. Sinon, un verre retourné et un couteau"],["emp3","1 emporte-pièce de 3 cm et 1 de 2,5 cm","Craquelin et trou des couronnes. Sinon, un bouchon ou une douille"],["poches","4 poches et 2 douilles lisses, une petite et une moyenne","Crèmes, gel, gougères. Sinon, un sac de congélation au coin coupé"],["rouleau","1 rouleau à pâtisserie","Craquelin, filets à aplatir. Sinon, une bouteille"],["rape","1 râpe fine et 1 grosse","Comté, parmesan, zestes, pommes de terre"],["planches","2 planches à découper","Une réservée à la volaille crue"],["couteaux","1 couteau d’office, 1 grand couteau, 1 économe","Préparation et découpe de la volaille"]]],
-["Petits ustensiles",[["saladiers","4 saladiers ou culs-de-poule","Farces, crèmes, pâtes"],["passoires","1 passoire et 1 tamis fin","Skyr, morilles, velouté, mousseline"],["torchons","3 torchons propres","Skyr à égoutter, pommes de terre à presser"],["fouet","1 fouet, 1 spatule souple, 1 écumoire, 1 louche","Sauces, pochage, service"],["pinceau","1 pinceau","Beurre des couronnes, dorure des feuilletés"],["cuillere","1 grande cuillère ou une poire à jus","Arroser la volaille"],["aiguille","1 aiguille à brider","Fermer la volaille. Sinon, des piques en bois"]]],
-["Conservation",[["boites","8 boîtes hermétiques, dont 2 grandes","Sablés, gougères, galettes, farce, velouté"],["plateau","1 plateau qui entre au congélateur","Feuilletés et craquelins à plat"],["froid","De la place au réfrigérateur pour la volaille et le gratin","Sinon, une glacière avec des pains de glace, à 4 °C au plus"]]],
-["Service",[["verrines","10 verrines de 8 à 10 cl","Velouté : 6 le 24, 10 le 25. Sinon, des tasses à café"],["cuilleres","10 petites cuillères","Velouté"],["plateaux","3 ou 4 plateaux","Bouchées de l’apéritif"],["sauciere","1 saucière et 1 petit bol","Sauce aux morilles, sauce des enfants, jus du 25"],["decoupe","1 planche à découper avec rigole et 1 plat de service","Volaille du 25"],["couverts","Assiettes, verres et couverts pour 10","Le 25"]]]];
-let fait=store.get('noel-24')||{};
-const cocher=(u,l,k)=>{$(u).innerHTML=l.map(([t,l])=>`<section><h3>${t}</h3>${l.map(([i,n,d])=>`<label for="${k}-${i}"><input type="checkbox" id="${k}-${i}"><span>${n}<small>${d}</small></span></label>`).join('')}</section>`).join('')};
-cocher('liste',courses,'c');cocher('listem',materiel,'m');
-const cases=[...document.querySelectorAll('#liste input')];
-const maj=()=>{const n=cases.filter(c=>!c.checked).length;$('reste').textContent=n?`${n} article${n>1?'s':''} à prendre`:'Tout est pris'};
-cases.forEach(c=>c.checked=!!fait[c.id]);maj();
-let faitm=store.get('noel-materiel')||{};
-const casesm=[...document.querySelectorAll('#listem input')];
-const majm=()=>{const n=casesm.filter(c=>!c.checked).length;$('restem').textContent=n?`${n} élément${n>1?'s':''} à vérifier`:'Vous avez tout'};
-casesm.forEach(c=>c.checked=!!faitm[c.id]);majm();
-$('listem').addEventListener('change',e=>{faitm[e.target.id]=e.target.checked;store.set('noel-materiel',faitm);majm()});
-$('liste').addEventListener('change',e=>{fait[e.target.id]=e.target.checked;store.set('noel-24',fait);maj()});
-$('masquer').addEventListener('click',e=>{const h=$('liste').classList.toggle('hide');e.target.setAttribute('aria-pressed',h)});
-let sauve=null;
-$('vider').addEventListener('click',e=>{if(sauve){fait=sauve;sauve=null;e.target.textContent='Tout décocher'}else{sauve=fait;fait={};e.target.textContent='Annuler'}cases.forEach(c=>c.checked=!!fait[c.id]);store.set('noel-24',fait);maj()});
-const copie=(b,l,k)=>$(b).addEventListener('click',async()=>{const e=$(b),v=e.textContent,t=l.map(([t,l])=>{const r=l.filter(x=>!$(k+'-'+x[0]).checked);return r.length?t+'\n'+r.map(x=>'- '+x[1]).join('\n'):''}).filter(Boolean).join('\n\n');
- e.disabled=true;try{await navigator.clipboard.writeText(t);e.textContent='Liste copiée'}catch{e.textContent='Copie refusée par le navigateur'}setTimeout(()=>{e.textContent=v;e.disabled=false},2500)});
-copie('copier',courses,'c');copie('copierm',materiel,'m');
-
-const R=[
-{id:"couronnes",n:"Couronne de pain de mie, saumon fumé et airelles",p:"12 pièces le 24, 20 le 25. Préparation 40 min puis 50 min, cuisson 10 min. Skyr à égoutter la veille.",
-i:[["Pain de mie, grandes tranches","12","20","32"],["Beurre fondu","30 g","50 g","80 g"],["Skyr, pots de 150 g","2","3","5"],["Fromage frais","60 g","100 g","160 g"],["Saumon fumé","180 g","300 g","480 g"],["Concombre, petit","1","2","3"],["Citron, zeste","1","1","2"],["Airelles au sucre, c. à soupe","3","5","8"],["Aneth, bouquet","1","1","2"]],
-e:["La veille, égouttez le skyr dans une passoire garnie d’un linge, au frais.","Découpez des disques de 7 cm, puis un trou de 2,5 cm au centre. Beurrez au pinceau les deux faces.","Cuisez 8 à 10 min à 170 °C entre deux plaques, pour des couronnes plates et dorées. Laissez refroidir.","Mélangez skyr, fromage frais, zeste, sel et poivre. Mettez en poche.","Taillez le concombre en petits dés, salez, laissez 10 min puis séchez bien.","Pochez des points de crème sur chaque couronne. Intercalez saumon en petites roses, concombre, airelles égouttées et aneth."],a:"Garnissez au plus tôt 1 h 15 avant de servir, sinon le pain ramollit."},
-{id:"sables",n:"Sablé au parmesan, chèvre et betterave",p:"12 garnis le 24, 20 garnis le 25, plus trois nature. Préparation 35 min, repos 1 h, cuisson 13 min.",
-i:[["Farine","60 g","80 g","140 g"],["Parmesan râpé fin","50 g","65 g","115 g"],["Beurre froid","50 g","65 g","115 g"],["Chèvre frais","150 g","250 g","400 g"],["Crème, c. à soupe","2","3","5"],["Petite betterave cuite","1","2","3"],["Noisettes","30 g","50 g","80 g"],["Huile de noisette, c. à café","1","2","3"],["Vinaigre de xérès","filet","filet","–"]],
-e:["Sablez farine, parmesan, beurre et poivre du bout des doigts, puis rassemblez en boule.","Formez deux boudins de 4 cm de diamètre, filmez, laissez 1 h au frais.","Coupez des tranches de 6 mm. Cuisez 12 à 14 min à 170 °C. Laissez durcir sur la plaque.","Torréfiez les noisettes 8 min à 160 °C, puis concassez-les.","Détendez le chèvre avec la crème. Coupez la betterave en dés de 3 mm, assaisonnez d’huile et de vinaigre.","Pochez le chèvre, ajoutez la betterave et les noisettes."],a:"Les sablés nature se gardent trois jours en boîte hermétique."},
-{id:"toasts",n:"Pain d’épices, foie gras et gel de poire",p:"Le 24 : 8 au foie gras et 4 au chèvre. Le 25 : 16 au foie gras et 4 au chèvre. Préparation 30 min, cuisson 20 min, prise 1 h 30.",
-i:[["Pain d’épices, tranches","6","10","16"],["Foie gras mi-cuit","140 g","280 g","420 g"],["Chèvre frais","40 g","40 g","80 g"],["Poires Conférence","–","–","300 g"],["Eau","–","–","5 cl"],["Jus de citron, c. à soupe","–","–","1"],["Miel, c. à café","–","–","1"],["Agar-agar","–","–","2 g"],["Fleur de sel, poivre","","",""]],
-e:["Pelez les poires, coupez-les et cuisez-les 10 min à couvert avec l’eau, le citron et le miel. Mixez finement.","Délayez l’agar-agar dans la purée froide ou tiède, portez à ébullition et maintenez 2 min en fouettant.","Versez dans un plat, laissez prendre 1 h 30 au frais. Mixez de nouveau pour obtenir un gel lisse, mettez en poche.","Taillez deux rectangles par tranche de pain d’épices. Séchez-les 6 à 8 min à 160 °C, laissez refroidir.","Coupez le foie gras bien froid en morceaux de 17 g environ, avec une lame chaude. Posez-le sur le pain, et le chèvre sur les toasts des enfants, ajoutez des points de gel, fleur de sel et poivre."],a:"Une seule fournée de gel suffit pour les 32 toasts. Il se garde trois jours au frais."},
-{id:"gougeres",n:"Gougère au craquelin de comté",p:"Une fournée de 20 pièces par repas. Préparation 35 min, cuisson 28 min par fournée.",
-i:[["Pâte : eau","12,5 cl","12,5 cl","25 cl"],["Pâte : beurre","50 g","50 g","100 g"],["Pâte : farine","75 g","75 g","150 g"],["Œufs","2","2","4"],["Comté râpé fin","60 g","60 g","120 g"],["Sel","2 g","2 g","4 g"],["Craquelin : beurre mou","40 g","40 g","80 g"],["Craquelin : comté très fin","40 g","40 g","80 g"],["Craquelin : farine","40 g","40 g","80 g"],["Muscade","","",""]],
-e:["Craquelin : mélangez beurre, comté et farine. Étalez à 2 mm entre deux papiers cuisson, congelez 20 min.","Portez à ébullition eau, beurre et sel. Hors du feu, versez toute la farine, mélangez, puis desséchez 1 à 2 min à feu doux.","Laissez tiédir 5 min. Ajoutez les œufs battus en plusieurs fois : la pâte doit retomber en ruban épais. Incorporez comté et muscade.","Pochez des boules de 3 cm. Posez sur chacune un disque de craquelin de 3 cm encore gelé.","Cuisez 25 à 28 min à 180 °C sans ouvrir le four. Laissez refroidir sur grille."],a:"Cuisez les deux fournées le 24. Gardez celle du 25 en boîte une fois froide, et repassez-la 5 min au four avant de servir."},
-{id:"veloute",n:"Velouté de panais, chips de lard",p:"Verrines de 8 cl : 6 le 24, 10 le 25. Préparation 20 min, cuisson 25 min.",
-i:[["Panais","300 g","500 g","800 g"],["Échalote","1","2","3"],["Beurre","15 g","25 g","40 g"],["Bouillon de volaille","25 cl","40 cl","65 cl"],["Crème liquide","8 cl","13 cl","21 cl"],["Poitrine fumée, tranches","6","10","16"],["Huile de noisette, muscade","","",""]],
-e:["Faites suer l’échalote dans le beurre. Ajoutez le panais pelé en petits morceaux, 3 min.","Versez le bouillon, couvrez et cuisez 20 min, jusqu’à ce que le panais s’écrase.","Ajoutez la crème et mixez longuement. Passez au tamis, rectifiez sel et muscade. Allongez de bouillon si besoin.","Cuisez la poitrine 10 à 12 min à 180 °C entre deux papiers cuisson et deux plaques.","Servez bien chaud, avec quelques gouttes d’huile et une chips posée au dernier moment."],a:"Faites tout le 23, refroidissez vite et gardez la part du 25 au frais. Portez-la à ébullition avant de servir. Goûtez avant de saler."},
-{id:"feuilletes",n:"Feuilleté d’escargot au beurre persillé",p:"Pour le 25 : 20 pièces et quelques torsades pour les enfants. Préparation 35 min, congélation 1 h, cuisson 12 min par fournée.",
-i:["2 pâtes feuilletées pur beurre rectangulaires","20 escargots en conserve","80 g de beurre mou","2 gousses d’ail","½ bouquet de persil plat","1 jaune d’œuf","Sésame ou pavot, sel, poivre"],
-e:["Rincez les escargots et séchez-les bien.","Mélangez beurre, ail râpé, persil haché, 2 pincées de sel et poivre. Faites raffermir 15 min au frais.","Coupez 20 carrés de 7 cm. Posez au centre un escargot et une petite noisette de beurre persillé.","Humidifiez les bords, repliez en triangle et soudez à la fourchette. Torsadez les chutes avec du sésame.","Congelez à plat au moins 1 h, puis mettez en boîte.","Le 25, dorez au jaune d’œuf sans décongeler. Cuisez 10 à 12 min à 180 °C à l’air fryer, en deux fournées, jusqu’à ce que la pâte soit bien gonflée et brune."],a:"Soudez soigneusement : le beurre fuit par la moindre ouverture. Au four, comptez 18 à 20 min à 190 °C."},
-{id:"ballotines",n:"Ballotine de volaille, champignons et marrons",p:"5 ballotines : une par adulte, une partagée entre les enfants. Préparation 50 min, cuisson 40 min.",
-i:["5 filets de poulet fermier de 170 à 180 g","1 petit filet de 100 g pour la farce","150 g de champignons de Paris","100 g de marrons cuits","1 échalote","1 blanc d’œuf","5 cl de crème liquide bien froide","45 g de beurre (15 g + 30 g)","Sel, poivre, muscade"],
-e:["Hachez finement champignons et échalote. Faites-les revenir dans 15 g de beurre jusqu’à évaporation complète de l’eau. Refroidissez.","Mixez le petit filet froid avec le blanc d’œuf, 4 g de sel et la crème. Ajoutez la duxelles et les marrons concassés.","Ouvrez les 5 filets en portefeuille, aplatissez-les entre deux films à 8 mm. Assaisonnez légèrement.","Répartissez la farce, environ 70 g par filet. Roulez très serré dans du film résistant à la cuisson et nouez les extrémités. Gardez au frais.","Pochez 30 à 35 min dans une eau à 85 °C, sans bouillir. Vérifiez à la sonde, au centre de la farce : 74 °C.","Laissez reposer 5 min, retirez le film, séchez. Dorez 5 min dans 30 g de beurre mousseux en arrosant.","Coupez en tranches épaisses, en biais."],a:"Sans film prévu pour la cuisson, roulez dans du papier cuisson puis dans de l’aluminium bien fermé. Lavez planche et couteau après la volaille crue."},
-{id:"morilles",n:"Sauce aux morilles",p:"Pour 4 adultes, avec une version sans morilles pour les enfants. Trempage 30 min, cuisson 40 min.",
-i:["20 g de morilles séchées, produit non rappelé","2 échalotes","20 g de beurre","10 cl de vin jaune ou de blanc sec","25 cl de fond de volaille","25 cl de crème liquide entière","Sel, poivre"],
-e:["Faites tremper les morilles 30 min dans de l’eau tiède. Jetez cette eau, rincez-les soigneusement et coupez les plus grosses en deux.","Plongez-les 15 min dans une grande casserole d’eau à pleine ébullition. Égouttez et jetez l’eau.","Pour les enfants : réduisez 5 cl de fond et 5 cl de crème dans une petite casserole, réservez.","Faites suer les échalotes dans le beurre, ajoutez les morilles, 5 min.","Versez le vin et réduisez presque à sec. Ajoutez les 20 cl de fond restants, réduisez de moitié.","Ajoutez les 20 cl de crème restants et laissez épaissir 8 à 10 min. La sauce doit napper la cuillère."],a:"L’eau de trempage ne va pas dans la sauce, même filtrée : le goût vient des morilles, du fond et du vin. Sans morilles sûres, prenez 200 g de champignons bruns, dorés 10 min au beurre."},
-{id:"celeri",n:"Mousseline de céleri au beurre noisette",p:"Pour 6. Préparation 20 min, cuisson 30 min.",
-i:["1 céleri-rave de 1 kg","1 pomme de terre de 150 g","50 cl de lait","70 g de beurre","5 cl de crème liquide","Sel, muscade"],
-e:["Pelez et coupez céleri et pomme de terre en cubes de 3 cm.","Couvrez avec le lait et un peu d’eau, salez. Cuisez 25 à 30 min à petit frémissement.","Pendant ce temps, faites fondre le beurre jusqu’à une couleur noisette. Stoppez la cuisson en le versant dans un bol.","Égouttez en gardant le liquide. Mixez avec la crème chaude et le beurre noisette, puis détendez avec un peu de liquide.","Passez au tamis pour une texture très lisse. Rectifiez sel et muscade."],a:"Réchauffez à feu très doux avec une cuillère de lait, en remuant."},
-{id:"carottes",n:"Carottes fanes glacées et airelles",p:"Pour 6, 3 carottes par personne. Préparation 15 min, cuisson 20 min.",
-i:["18 carottes fanes","30 g de beurre","1 c. à soupe de miel","15 cl de fond de volaille","2 brins de thym","150 g d’airelles pour le 24, plus 100 g pour les couronnes du 25","50 g de sucre en tout"],
-e:["Airelles : chauffez-les 4 à 5 min avec le sucre et 2 c. à soupe d’eau. Arrêtez dès que les premières éclatent. Réservez 3 c. à soupe pour les couronnes du 24 et 5 pour celles du 25.","Grattez les carottes et gardez 2 cm de fanes.","Disposez-les en une couche avec beurre, miel, fond, thym et sel. Couvrez, cuisez 12 min.","Arrêtez là si vous préparez à l’avance.","Au moment de servir, découvrez et réduisez 4 à 6 min en roulant les carottes dans le jus, jusqu’à ce qu’elles brillent.","Dressage : trait de mousseline, tranches de ballotine, trois carottes, sauce autour et quelques airelles."],a:"Servez les airelles tièdes et avec retenue : une cuillère à café par assiette suffit."},
-{id:"volaille",n:"Chapon ou dinde farcie, veau, pomme et pistache",p:"Pour 8 adultes et 2 enfants, le 25 à midi. Préparation 50 min, cuisson environ 3 h 20 pour un chapon de 4 kg, repos 30 min.",
-i:["1 chapon de 3,5 à 4,5 kg ou 1 dinde de 4 à 5 kg","350 g de veau haché","250 g de chair à saucisse nature","120 g de foies de volaille","1 grosse pomme","2 échalotes","50 g de pistaches","2 tranches de pain de mie","6 cl de crème liquide","1 œuf, ½ bouquet de persil","80 g de beurre (20 g + 60 g)","1 oignon, 1 carotte, thym, laurier","40 cl de bouillon de volaille","Sel, poivre, muscade"],
-e:["La veille, faites fondre échalotes et pomme en dés dans 20 g de beurre. Refroidissez complètement.","Trempez la mie dans la crème. Mélangez avec veau, chair à saucisse, foies hachés, œuf, pistaches, persil, 8 g de sel, poivre et muscade. Ajoutez la pomme. Gardez à part, au plus froid.","Le 25, préchauffez à 160 °C. Farcissez juste avant d’enfourner, sans tasser : la farce gonfle. Cousez ou bridez.","Massez la peau avec 60 g de beurre mou, salez, poivrez. Posez sur l’oignon, la carotte et les herbes, versez 20 cl de bouillon.","Enfournez et arrosez toutes les 40 min. Couvrez d’aluminium dès que la peau est bien dorée. Pour une dinde, couvrez les filets dès la première heure.","Mesurez au centre de la farce et au plus épais de la cuisse, sans toucher l’os : 74 °C aux deux endroits. Sinon, prolongez par tranches de 15 min.","Laissez reposer 30 min sous une feuille d’aluminium.","Dégraissez le plat, déglacez avec 20 cl de bouillon, réduisez 5 min et filtrez. Découpez et servez la farce à part."],a:"Ne farcissez pas la volaille la veille. Cuisez l’excédent de farce 40 min à 160 °C dans un petit plat, jusqu’à 74 °C. Le calcul du planning donne l’heure d’enfournement selon le poids."},
-{id:"gratin",n:"Gratin de macaroni, sauce Mornay au comté",p:"Pour 10, en accompagnement le 25. Préparation 30 min la veille, cuisson 35 min le jour même.",
-i:["500 g de macaronis","1 l de lait entier, plus 10 cl pour détendre","80 g de beurre (70 g + 10 g pour le plat)","70 g de farine","2 jaunes d’œufs","250 g de comté râpé (150 g + 100 g)","Muscade, sel, poivre"],
-e:["Cuisez les macaronis 2 min de moins que le temps indiqué. Égouttez-les et rincez-les brièvement.","Faites fondre 70 g de beurre, ajoutez la farine et cuisez 2 min sans colorer. Versez le lait froid en fouettant et laissez épaissir 5 min à petite ébullition.","Hors du feu, incorporez les jaunes, puis 150 g de comté. Assaisonnez de muscade et de poivre, salez peu.","Mélangez avec les pâtes. La sauce doit rester fluide, car les pâtes en absorbent pendant la nuit : ajoutez 5 à 10 cl de lait si besoin.","Versez dans un grand plat beurré, sur 5 cm d’épaisseur au plus. Refroidissez vite, couvrez et gardez au frais.","Le 25, sortez le plat 1 h avant de l’enfourner. Parsemez du reste de comté.","Enfournez 35 min à 200 °C dès que la volaille sort. Le centre doit être brûlant et le dessus bien doré."],a:"Si le dessus colore trop vite, couvrez d’aluminium. Si votre four est assez grand, glissez le gratin 15 min plus tôt sous la volaille."},
-{id:"galettes",n:"Galettes de pomme de terre",p:"20 petites galettes, deux par personne, le 25. Préparation 25 min, cuisson 30 min la veille, réchauffage 15 min.",
-i:["1,2 kg de pommes de terre Agria ou Bintje","1 oignon","2 œufs","30 g de fécule","15 cl d’huile neutre","8 g de sel, poivre, muscade"],
-e:["Râpez les pommes de terre et l’oignon. Salez, laissez 10 min, puis pressez très fort dans un torchon.","Mélangez aussitôt avec les œufs, la fécule, le poivre et la muscade.","Formez des galettes de 7 cm sur 1 cm d’épaisseur dans une poêle bien huilée. Cuisez 4 à 5 min par face à feu moyen, jusqu’à ce que le cœur soit cuit.","Refroidissez sur une grille, sans les empiler. Gardez au frais dans une boîte, avec du papier cuisson entre les couches.","Le 25, passez-les à l’air fryer 6 à 8 min à 190 °C, en une seule couche, en les retournant à mi-cuisson."],a:"Prévoyez deux fournées, ou trois avec un petit panier. Gardez les premières au chaud dans le four avec le gratin."},
-{id:"haricots",n:"Haricots verts au beurre",p:"Pour 10, le 25. Préparation 15 min, cuisson 15 min.",
-i:["1,2 kg de haricots verts extra-fins","40 g de beurre","Fleur de sel, poivre"],
-e:["Équeutez les haricots. Cuisez-les 8 à 10 min à la vapeur : ils doivent rester légèrement fermes.","Plongez-les dans l’eau glacée, égouttez et séchez.","Juste avant de servir, faites-les revenir 4 à 5 min dans le beurre mousseux. Fleur de sel et poivre."],a:"Surgelés, comptez 10 à 12 min de vapeur sans décongélation. Le brocoli ou le romanesco se préparent de la même façon."}];
-$('fiches').innerHTML=R.map(r=>`<article class="r" id="${r.id}"><header><h3>${r.n}</h3><p>${r.p}</p></header><div><h4>Ingrédients</h4>${Array.isArray(r.i[0])?`<table><thead><tr><th>Pour</th><th>le 24</th><th>le 25</th><th>Total</th></tr></thead><tbody>${r.i.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<ul>${r.i.map(x=>`<li>${x}</li>`).join('')}</ul>`}</div><div><h4>Préparation</h4><ol>${r.e.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note">${r.a}</p></div></article>`).join('');
-
-const P=(r,a)=>[300+r*Math.cos(a),300+r*Math.sin(a)];
-const c=(x,y,r,f,o='')=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${f}" ${o}/>`;
-const g=(x,y,a,s)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})">${s}</g>`;
-const creme=c(6,9,45,'#b97a35','opacity=".45"')+c(0,0,45,'#fffdf8')+`<path d="M-30 14a33 33 0 0 0 60 4" fill="none" stroke="#e8dccb" stroke-width="7" stroke-linecap="round"/><path d="M-14-14a18 18 0 0 1 27 6" fill="none" stroke="#eee3d3" stroke-width="5" stroke-linecap="round"/>`;
-const saumon=c(5,8,44,'#b97a35','opacity=".45"')+`<path d="M-42 8C-50-24-20-46 8-42S52-12 42 16 2 48-20 38-40 20-42 8Z" fill="#f47c5a"/><path d="M-30 6C-32-18-10-32 10-28S34-4 26 12 0 30-12 24" fill="none" stroke="#ffb79c" stroke-width="7" stroke-linecap="round"/><path d="M-16 4C-16-10 0-18 10-10S12 12 2 12" fill="none" stroke="#d9573a" stroke-width="6" stroke-linecap="round"/>`;
-const conc=c(4,7,35,'#b97a35','opacity=".45"')+c(0,0,35,'#3f7d33')+c(0,0,30,'#d9efb4')+c(0,0,19,'#eef8d6')+[0,60,120,180,240,300].map(a=>`<ellipse cx="12" cy="0" rx="6" ry="2.6" fill="#b9d98a" transform="rotate(${a})"/>`).join('');
-const baie=(x,y,r)=>c(x+3,y+5,r,'#5b1420','opacity=".4"')+c(x,y,r,'#c4122f')+c(x-r*.35,y-r*.38,r*.26,'#ffb3bf');
-const aneth=`<g stroke="#3c7a2e" stroke-linecap="round" fill="none"><path d="M0 40Q6 0 0-52" stroke-width="4"/>${[-40,-26,-12,2,16].map((y,i)=>{const l=16+i*4;return [-1,1].map(s=>`<path d="M2 ${y}l${s*l}-${l*.8}M${2+s*l*.5} ${y-l*.4}l${s*l*.55} 2M${2+s*l*.5} ${y-l*.4}l${s*2}-${l*.6}" stroke-width="2.6"/>`).join('')}).join('')}</g>`;
-let s=c(310,318,280,'#43061a')+c(300,300,284,'#f6eef0')+c(300,300,250,'#fff')+c(308,316,216,'#dccdd2')+c(300,300,214,'#b8742c')+c(300,300,205,'#eebf78');
-for(let i=0;i<46;i++){const [x,y]=P(92+(i*37%108),i*2.4);s+=c(x,y,2+i%3,'#d9a051')}
-s+=c(300,300,82,'#b8742c')+c(300,300,76,'#e3d5da')+c(306,310,70,'#fff');
-const T=Math.PI*2;
-[0,1,2,3,4].forEach(i=>{const a=i/5*T-1.3;s+=g(...P(148,a),i*50,creme);s+=g(...P(150,a+T/10),i*70,i%2?conc:saumon)});
-[0,1,2,3,4].forEach(i=>{const a=i/5*T-1.3+T/20;s+=g(...P(178,a),a*57.3+60,aneth);const [x,y]=P(120,a);s+=baie(x,y,14)+baie(x+20,y+12,11);const [u,v]=P(186,a+T/10);s+=baie(u,v,13)});
-$('wreath').innerHTML=s;
-}
-</script>
-</body>
-</html>
+</script></body></html>
